@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-11-30
+
+### How I Use LLMs merged into the AI page (commit `54035cb`, merged and deployed)
+
+- Planned with `/impeccable shape ai`: case studies stay first, then a new "How I Use LLMs" section with all 13 tools in their four groups, as plain lists lighter than the case-study callouts.
+- `content/ai.md`: added the section with a new bridge paragraph. `aliases: [digital-garden/how-i-use-llms]` redirects the old address. Checked on the live site.
+- Removed `content/digital-garden/how-i-use-llms.md` from git. A copy is in `archive/how-i-use-llms.md`.
+- Link check: no new broken links. The one broken link (`ai.html` → draft `projects/ins-intake`) was already there.
+
+### Light-mode contrast fixes (same commit)
+
+Found by running `impeccable detect` against the rendered pages on the dev server.
+
+- Tag chips: text moved from `--text-tertiary` (3.06:1 light, 3.75:1 dark) to `--text-secondary`.
+- Listing dates: overrode the folder, tag and recent-notes plugins' 0.6 opacity on `.meta` (was 2.5:1).
+- Table of contents: overrode the plugin's 0.35 / 0.75 opacity. The entry in view is marked by primary text instead.
+
+### Impeccable
+
+- Updated the skill from v4.8.2 to v4.12.0 (engine 0.1.32). Its doctor flagged a dead image path in DESIGN.md (`site-assets/me-grey-bg.webp`) and the file's length; both left open.
+- `.impeccable/config.json` (local only): the detector now skips `public/**`, the build output, so builds no longer resurface old findings every turn. Also ignores the `design-system-font` value `zilla`, since Zilla Slab is the documented display font.
+- The `cream-palette` warning is still standing. A task to explore other light-mode backgrounds is in the task note.
+
+### Local only (not committed)
+
+- `.claude/rules/drafting.md` retired at Moe's request, moved to `~/.claude/archive/moesfrontmatters-rules/2026-11-30-drafting.md`. Claude may now write in live pages.
+- DESIGN.md `tag-chip` token now uses `stone`. `.impeccable/design.json` regenerated from DESIGN.md (20 colours, 10 components) with the same tag chip change.
+- Draft `content/private/ai-merge-draft.md` is still in place and no longer needed.
+
 ## 2026-11-16
 
 ### AI page restructure and linked headings (PR #89)
