@@ -338,7 +338,8 @@ blockquote {
 
 // Tags
 a.tag-link {
-  color: var(--text-tertiary);
+  // Secondary, not tertiary: tertiary fails AA as text (3.06:1 light, 3.75:1 dark).
+  color: var(--text-secondary);
   background: var(--bg-elevated);
   border: 1px solid var(--bg-hover);
   &:hover {
@@ -1865,10 +1866,19 @@ button.toc-header {
   }
 }
 
+// The plugin dims entries with opacity (0.35 at rest, 0.75 in view), which
+// drops them to about 2:1. Full opacity, with colour marking the section in view.
 .toc ul li > a {
   font-weight: normal;
   font-size: var(--text-sm);
+  opacity: 1;
+  color: var(--text-secondary);
   transition: color var(--transition-fast);
+
+  &.in-view {
+    opacity: 1;
+    color: var(--text-primary);
+  }
 
   &:hover {
     color: var(--accent);
@@ -1886,6 +1896,14 @@ button.toc-header {
 // ===================
 // FOLDER PAGE TAGS
 // ===================
+
+// Listing dates: the folder, tag and recent-notes plugins set opacity 0.6 on
+// .meta, which drops the date to 2.5:1. Full opacity in the secondary tone.
+.page-listing .section .meta,
+.recent-notes .section > .meta {
+  opacity: 1;
+  color: var(--text-secondary);
+}
 
 // ===================
 // RESPONSIVE

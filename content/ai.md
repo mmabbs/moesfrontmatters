@@ -6,6 +6,7 @@ tags: []
 modified: 11-22-2026
 created: 09-09-2026
 draft: false
+aliases: [digital-garden/how-i-use-llms]
 ---
 
 # AI
@@ -54,3 +55,42 @@ Ready-to-use kits showing how I help a team adopt AI tools and keep using them.
 
 > [!ai] Summary
 > Coming soon!
+
+## How I Use LLMs
+
+The case studies are the finished builds. Behind them is a working setup I use every day: custom agents, plugins, skills and MCP servers, from single-purpose utilities to multi-step systems with their own rules, templates, and error handling. My main driver is Claude Code, with occasional help from Codex. Claude Desktop and ChatGPT handle discussion and light research.
+
+Some of these repos aren't public yet. Others, like `/take-notes`, are only as useful as the file conventions you already have.
+
+### Building and maintaining my Claude Code setup
+
+Agents don't always follow best practices when they build tools, and their configurations need upkeep.
+
+- **[`/map-build`](https://github.com/mmabbs/mabbs-ai-tools/tree/main/tools/map-build)** walks me through a tool's design as a graph before I build anything. It starts from a single loop, makes every extra part earn its spot, sends the design to a skeptic agent, and saves it as an interactive page. Seeing every part, how they talk, and in what order keeps a simple tool simple and gives a complex one the structure it needs.
+- **[`/audit-config`](https://github.com/mmabbs/mabbs-ai-tools/tree/main/tools/audit-config)** scans every layer of my Claude Code setup (rules, skills, hooks, plugins, MCP servers, memory, CLAUDE.md files, agents) across all my projects and flags anything stored in the wrong place, scoped too broadly, or duplicated. Claude stops working from contradicting instructions or context it doesn't need.
+- **[`/sanitize-release`](https://github.com/mmabbs/mabbs-ai-tools/tree/main/tools/sanitize-release)** gets a personal tool ready for GitHub. It scans for secrets, private names, and anything that only works on my machine, strips them from a staging copy, and writes the README. A second reviewer agent checks what the scanner missed, so nothing goes public with my vault name or an API key in it.
+- **[`/check-cc-health`](https://github.com/mmabbs/mabbs-ai-tools/tree/main/tools/check-cc-health)** gives Claude Code itself a health check: broken skill and agent references, stale memory paths, old conversations, leftover temp files, and update changes that touch my config. I catch them before they degrade the output.
+
+### Turning repetitive work into repeatable systems
+
+Obsidian holds the records and outputs of my LLM projects, organized with tags, frontmatter, inline metadata, and schemas.
+
+- **`/take-notes`** writes notes to my vaults from templates, one per note type, each with its own frontmatter, body structure, and file naming. Notes of the same type share a structure, which makes file and content searches faster.
+- **`/create-task`** creates task notes with priority, deadlines, context tags, and related files. Task notes lean on other note types for context, so keeping them consistent keeps everything connected and readable.
+- **`/audit-vault`** sweeps my vaults for broken links, bad frontmatter, unused attachments, duplicate content, and empty daily notes. I can point it at one project, my tasks folder, or a whole vault, so cleanup is one command.
+- **`/wrap-up`** closes a work session when I say "wrap up." It names the session, saves the transcript to my vault, runs quality checks on what changed, files leftover work into the right task note, and writes a session note. Tomorrow's session starts from what actually happened, not my memory of it.
+- **`/split-pdfs`** splits a PDF into chapter files and builds a map-of-content in Obsidian with chapter stubs. Chapter-sized PDFs are much easier to parse and query than a 400-page monster.
+
+### Staying informed on events and news
+
+- **[`/find-events`](https://github.com/mmabbs/mabbs-ai-tools/tree/main/tools/find-events)** pulls upcoming Toronto tech events from Luma, Meetup, Eventbrite, and industry sites into a date-stamped note. Keyword filters and date limits mean I'm not tab-hopping across six platforms every Sunday.
+- **[`/fetch-ai-news`](https://github.com/mmabbs/mabbs-ai-tools/tree/main/tools/fetch-ai-news)** runs every weekday across the Canadian AI beat (funding, hiring, policy, market moves) and writes a curated digest with sourced summaries. It deduplicates against the last five digests, so the headlines are always fresh.
+
+### Learning on my own terms
+
+Having an LLM make something for you isn't the same as having it teach you to make it yourself. How do I know when its output is reliable? Outside my own expertise, I don't! That's where source grounding, citations, verifier agents, cross-checking the same research with different vendors, and LLM-as-a-judge comparisons matter most.
+
+- **`/visualize`** turns a concept I'm trying to understand into one interactive web page that runs the mechanism rather than just illustrating it. I can change the input with a slider or step through one stage at a time, and the numbers and state update live. One agent writes the plan and another builds the page, so I can judge the result against the plan.
+- **`/designing-games`** makes the agent a design partner for games still at the idea stage. It brainstorms, digs into mechanics with real theory like flow and MDA, pushes back with alternatives that each name their cost, and checks new ideas against my pillars and past decisions. It also warns me when I'm about to revive an idea I already threw out, so I'm not going in circles six months in.
+
+Having the agent walk through what it's doing also makes you a smarter user. Moving from the chatbot to the terminal helped here: you see the agent's thinking, work, and tool calls, which gives you more say in its choices and more accountability for the output. It also separates the hype of AI from its current reality: **the more you use LLMs the *smart* way, the more you realize just how unfinished the output can be without human input and judgment.**
