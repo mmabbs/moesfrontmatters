@@ -39,19 +39,9 @@ Ready-to-use kits showing how I help a team adopt AI tools and keep using them.
 > **Outcome:** On a scored test of 12 deliberately messy emails, it got every email's type right, as well as 71 of 72 details. All for about fifth of a cent per email.  
 > **Methods:** n8n (self-hosted) · Claude Haiku 5.5 · Gmail · Claude Code
 
-### Eval Suite 
-
-> [!ai]- Summary
-> Coming soon!
-
 ## Enablement Kits
 
 ### Insurance Intake
-
-> [!ai] Summary
-> Coming soon!
-
-### Dental Clinic
 
 > [!ai] Summary
 > Coming soon!
